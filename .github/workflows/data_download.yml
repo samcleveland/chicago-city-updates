@@ -42,13 +42,13 @@ jobs:
       env:
         DP_TOKEN: ${{ secrets.DP_TOKEN }}
       run: |
-        tries=3
+        tries=5
         for i in $(seq 1 $tries); do
           python src/active_businesses.py && break
           rc=$?
           echo "Attempt $i/$tries failed (rc=$rc)."
           if [ $i -lt $tries ]; then
-            sleep $((i * 30))
+            sleep $((i * 180))
             echo "Retrying..."
           else
             echo "All attempts failed."
